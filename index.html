@@ -178,6 +178,52 @@
     </div> <!-- Fine .container -->
 
   </div> <!-- Fine #main-content -->
+  
+<script>
+    (function () {
+      // 1. Traccia tutti i pulsanti dentro le card musica (.stream-btn)
+      const streamButtons = document.querySelectorAll('.stream-btn');
+      streamButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('.track-card');
+          const titleEl = card ? card.querySelector('.track-title') : null;
+          const trackName = titleEl ? titleEl.textContent.trim() : 'Unknown Release';
 
+          const labelEl = btn.querySelector('span:first-child');
+          const platform = labelEl ? labelEl.textContent.trim() : 'Unknown';
+          const isVideo = platform.toLowerCase().includes('video');
+
+          if (typeof fbq === 'function') {
+            fbq('trackCustom', 'OutboundStreamClick', {
+              category: isVideo ? 'video' : 'stream',
+              track_name: trackName,
+              artist_name: 'Marco Fabrizi',
+              platform: platform,
+              source_page: 'main_hub'
+            });
+          }
+        });
+      });
+
+      // 2. Traccia le icone social e crediti nell'header (.social-icon-link)
+      const socialLinks = document.querySelectorAll('.social-icon-link');
+      socialLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          const platform = link.getAttribute('title') || 'Social';
+
+          if (typeof fbq === 'function') {
+            fbq('trackCustom', 'OutboundStreamClick', {
+              category: 'social_profile',
+              track_name: 'Profile Hub',
+              artist_name: 'Marco Fabrizi',
+              platform: platform,
+              source_page: 'main_hub'
+            });
+          }
+        });
+      });
+    })();
+  </script>
+  
 </body>
 </html>
