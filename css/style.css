@@ -174,18 +174,44 @@ details.track-card {
 }
 
 summary {
-  padding: 12px 16px;
+  padding: 14px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
   list-style: none;
   user-select: none;
+  transition: background 0.2s ease;
+}
+
+summary:hover {
+  background: var(--card-hover);
 }
 
 summary::-webkit-details-marker,
 summary::marker {
   display: none;
+}
+
+.more-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.22s ease, background 0.2s ease, color 0.2s ease;
+}
+
+details[open] .more-icon {
+  transform: rotate(180deg);
+  background: rgba(250, 35, 59, 0.16);
+  color: var(--accent);
 }
 
 .track-info-group {
