@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Gardens Between — Marco Fabrizi</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animation.css">
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'INSERISCI_QUI_IL_TUO_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+</head>
+<body>
+
+  <!-- ====================================================================
+       SPLASHSCREEN - ANIMAZIONE DI APERTURA
+       ==================================================================== -->
+  <div id="splash-screen">
+    <img src="../assets/brand/logo-intro.png" alt="Omnicontrast" class="splash-logo">
+  </div>
+
+
+  <!-- ====================================================================
+       CONTENUTO PRINCIPALE — SINGLE LANDING PAGE
+       ==================================================================== -->
+  <div id="main-content">
+    <div class="container">
+
+      <h2 class="section-title">Marco Fabrizi</h2>
+
+      <div class="track-card featured-card">
+        <div style="padding: 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;">
+          <img src="../assets/music-covers/the-gardens-between.jpg" alt="The Gardens Between" class="featured-cover">
+          <div class="track-details">
+            <span class="track-title">The Gardens Between</span>
+            <span class="track-sub">A liminal space between what you were and what you become.</span>
+          </div>
+        </div>
+
+        <div class="stream-menu">
+          <a href="INSERISCI_LINK_SPOTIFY" target="_blank" rel="noopener noreferrer"
+             class="stream-btn js-track-click" data-platform="Spotify">
+            <span>Spotify</span>
+            <span class="action">Play ↗</span>
+          </a>
+
+          <a href="INSERISCI_LINK_APPLE_MUSIC" target="_blank" rel="noopener noreferrer"
+             class="stream-btn js-track-click" data-platform="Apple Music">
+            <span>Apple Music</span>
+            <span class="action">Play ↗</span>
+          </a>
+
+          <a href="INSERISCI_LINK_YOUTUBE" target="_blank" rel="noopener noreferrer"
+             class="stream-btn js-track-click" data-platform="YouTube">
+            <span>YouTube</span>
+            <span class="action">Watch ↗</span>
+          </a>
+
+          <a href="INSERISCI_LINK_BANDCAMP" target="_blank" rel="noopener noreferrer"
+             class="stream-btn js-track-click" data-platform="Bandcamp">
+            <span>Bandcamp</span>
+            <span class="action">Listen / Support ↗</span>
+          </a>
+
+          <a href="INSERISCI_LINK_ALL_PLATFORMS" target="_blank" rel="noopener noreferrer"
+             class="stream-btn js-track-click" data-platform="All Platforms">
+            <span>All Platforms</span>
+            <span class="action">Open ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="../index.html" class="direct-card js-track-click" data-platform="Main Hub">
+        <div class="track-details">
+          <span class="track-title">All Releases & Links</span>
+          <span class="track-sub">links.omnicontrast.com</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const links = document.querySelectorAll('.js-track-click');
+      links.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          const platform = link.getAttribute('data-platform') || 'Unknown';
+          const href = link.getAttribute('href');
+
+          if (typeof fbq === 'function') {
+            fbq('trackCustom', 'OutboundStreamClick', {
+              track_name: 'The Gardens Between',
+              artist_name: 'Marco Fabrizi',
+              platform: platform
+            });
+            fbq('track', 'ViewContent', {
+              content_name: 'The Gardens Between - ' + platform,
+              content_category: 'Single Stream Outbound'
+            });
+          }
+
+          // Piccolo ritardo per dare tempo al Pixel di inviare il ping prima di aprire la nuova scheda
+          if (href && link.target === '_blank') {
+            setTimeout(function () {}, 120);
+          } else if (href) {
+            e.preventDefault();
+            setTimeout(function () {
+              window.location.href = href;
+            }, 120);
+          }
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
