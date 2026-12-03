@@ -300,7 +300,7 @@ details[open] .more-icon {
 /* ====================================================================
    FEATURED RELEASE — HERO CARD
    ==================================================================== */
-details.track-card.featured-card {
+.track-card.featured-card {
   background: var(--card-bg);
   border-radius: var(--border-radius);
   margin-bottom: 14px;
@@ -344,17 +344,6 @@ details.track-card.featured-card {
 .featured-card .track-sub {
   font-size: 0.82rem;
   color: var(--text-muted);
-}
-
-.featured-card .more-icon {
-  margin-top: 4px;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  transition: transform 0.2s;
-}
-
-details[open].featured-card .more-icon {
-  transform: rotate(180deg);
 }
 
 /* ====================================================================
